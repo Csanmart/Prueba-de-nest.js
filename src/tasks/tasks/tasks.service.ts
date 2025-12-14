@@ -19,6 +19,8 @@ export class TasksService {
             id: Date.now(),
             ...task,
         }
+        this.tasks.push(newTask)
+        return newTask
     }
     //Mostrar Todos los get 
     findAll(){
@@ -35,5 +37,21 @@ export class TasksService {
 
         Object.assign(task, data);
         return task;
+    }
+
+    delete(id:number){
+        const index = this.tasks.findIndex(t => t.id === id);
+
+        if(index === -1){
+            throw new NotFoundException('Task no encontrada');
+        }
+
+        const deleteTask = this.tasks[index];
+        this.tasks.splice(index, 1);
+
+        return{
+            message: 'Task eliminado con exito',
+            task: deleteTask
+        }
     }
 }
